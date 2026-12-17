@@ -108,33 +108,63 @@ export default class PerfectFitPreferences extends ExtensionPreferences {
 
     page.add(group);
 
-    const scaleRow = new Adw.ActionRow({
-        title: _('Window scale factor'),
-        subtitle: _('Resize window to % of screen'),
+    // horiz
+    const widthScaleRow = new Adw.ActionRow({
+        title: _('Width scale factor'),
+        subtitle: _('Resize window width to % of screen'),
     });
 
-    const scaleAdjustment = new Gtk.Adjustment({
+    const widthScaleAdjustment = new Gtk.Adjustment({
         lower: 0.5,
         upper: 1.0,
         step_increment: 0.05,
-        value: settings.get_double('scale-factor'),
+        value: settings.get_double('width-scale-factor'),
     });
 
-    const scaleSlider = new Gtk.Scale({
+    const widthScaleSlider = new Gtk.Scale({
         orientation: Gtk.Orientation.HORIZONTAL,
-        adjustment: scaleAdjustment,
+        adjustment: widthScaleAdjustment,
         digits: 2,
         hexpand: true,
         draw_value: true,
     });
 
-    scaleSlider.connect('value-changed', () => {
-        settings.set_double('scale-factor', scaleSlider.get_value());
+    widthScaleSlider.connect('value-changed', () => {
+        settings.set_double('width-scale-factor', widthScaleSlider.get_value());
     });
 
-    scaleRow.add_suffix(scaleSlider);
-    scaleRow.activatable_widget = scaleSlider;
-    group.add(scaleRow);
+    widthScaleRow.add_suffix(widthScaleSlider);
+    widthScaleRow.activatable_widget = widthScaleSlider;
+    group.add(widthScaleRow);
+
+    // vert
+    const heightScaleRow = new Adw.ActionRow({
+        title: _('Height scale factor'),
+        subtitle: _('Resize window height to % of screen'),
+    });
+
+    const heightScaleAdjustment = new Gtk.Adjustment({
+        lower: 0.5,
+        upper: 1.0,
+        step_increment: 0.05,
+        value: settings.get_double('height-scale-factor'),
+    });
+
+    const heightScaleSlider = new Gtk.Scale({
+        orientation: Gtk.Orientation.HORIZONTAL,
+        adjustment: heightScaleAdjustment,
+        digits: 2,
+        hexpand: true,
+        draw_value: true,
+    });
+
+    heightScaleSlider.connect('value-changed', () => {
+        settings.set_double('height-scale-factor', heightScaleSlider.get_value());
+    });
+
+    heightScaleRow.add_suffix(heightScaleSlider);
+    heightScaleRow.activatable_widget = heightScaleSlider;
+    group.add(heightScaleRow);
 
     const centerAndFitShortCutRow = new Adw.ActionRow({
       title: _('Center and fit'),
