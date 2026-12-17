@@ -1,6 +1,6 @@
 {
   "name": "perfect-fit",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Perfect Fit is a lightweight GNOME Shell extension that improves your workflow by automatically centering windows and resizing them to a customizable portion of the screen.",
   "type": "module",
   "private": false,
@@ -18,7 +18,7 @@
     "@girs/gnome-shell": "^49.1.0",
     "eslint": "^9.21.0",
     "eslint-plugin-jsdoc": "^50.6.3",
-    "typescript": "^5.8.2"
+    "typescript": "^5.9.3"
   },
   "dependencies": {
     "@girs/gjs": "^4.0.0-rc.5"

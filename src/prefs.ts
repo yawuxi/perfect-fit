@@ -108,33 +108,88 @@ export default class PerfectFitPreferences extends ExtensionPreferences {
 
     page.add(group);
 
-    const scaleRow = new Adw.ActionRow({
-        title: _('Window scale factor'),
-        subtitle: _('Resize window to % of screen'),
+    const linkScaleRow = new Adw.SwitchRow({
+        title: _('Link width and height'),
+        subtitle: _('Change width and height scale factors together'),
+        active: settings.get_boolean('link-scale-factors'),
     });
 
-    const scaleAdjustment = new Gtk.Adjustment({
+    group.add(linkScaleRow);
+
+    // horiz
+    const widthScaleRow = new Adw.ActionRow({
+        title: _('Width scale factor'),
+        subtitle: _('Resize window width to % of screen'),
+    });
+
+    const widthScaleAdjustment = new Gtk.Adjustment({
         lower: 0.5,
         upper: 1.0,
         step_increment: 0.05,
-        value: settings.get_double('scale-factor'),
+        value: settings.get_double('width-scale-factor'),
     });
 
-    const scaleSlider = new Gtk.Scale({
+    const widthScaleSlider = new Gtk.Scale({
         orientation: Gtk.Orientation.HORIZONTAL,
-        adjustment: scaleAdjustment,
+        adjustment: widthScaleAdjustment,
         digits: 2,
         hexpand: true,
         draw_value: true,
     });
 
-    scaleSlider.connect('value-changed', () => {
-        settings.set_double('scale-factor', scaleSlider.get_value());
+    widthScaleSlider.connect('value-changed', () => {
+        const value = widthScaleSlider.get_value();
+        settings.set_double('width-scale-factor', value);
+
+        if (settings.get_boolean('link-scale-factors')) {
+            heightScaleAdjustment.set_value(value);
+        }
     });
 
-    scaleRow.add_suffix(scaleSlider);
-    scaleRow.activatable_widget = scaleSlider;
-    group.add(scaleRow);
+    widthScaleRow.add_suffix(widthScaleSlider);
+    widthScaleRow.activatable_widget = widthScaleSlider;
+    group.add(widthScaleRow);
+
+    const heightScaleRow = new Adw.ActionRow({
+        title: _('Height scale factor'),
+        subtitle: _('Resize window height to % of screen'),
+    });
+
+    const heightScaleAdjustment = new Gtk.Adjustment({
+        lower: 0.5,
+        upper: 1.0,
+        step_increment: 0.05,
+        value: settings.get_double('height-scale-factor'),
+    });
+
+    const heightScaleSlider = new Gtk.Scale({
+        orientation: Gtk.Orientation.HORIZONTAL,
+        adjustment: heightScaleAdjustment,
+        digits: 2,
+        hexpand: true,
+        draw_value: true,
+    });
+
+    heightScaleSlider.connect('value-changed', () => {
+        const value = heightScaleSlider.get_value();
+        settings.set_double('height-scale-factor', value);
+
+        if (settings.get_boolean('link-scale-factors')) {
+            widthScaleAdjustment.set_value(value);
+        }
+    });
+
+    heightScaleRow.add_suffix(heightScaleSlider);
+    heightScaleRow.activatable_widget = heightScaleSlider;
+    group.add(heightScaleRow);
+
+    linkScaleRow.connect('notify::active', () => {
+        settings.set_boolean('link-scale-factors', linkScaleRow.active);
+
+        if (linkScaleRow.active) {
+            heightScaleAdjustment.set_value(widthScaleAdjustment.get_value());
+        }
+    });
 
     const centerAndFitShortCutRow = new Adw.ActionRow({
       title: _('Center and fit'),

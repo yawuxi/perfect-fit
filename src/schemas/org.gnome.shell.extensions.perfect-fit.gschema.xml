@@ -1,10 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
     <schema id="org.gnome.shell.extensions.perfect-fit" path="/org/gnome/shell/extensions/perfect-fit/">
-        <key name="scale-factor" type="d">
+        <key name="width-scale-factor" type="d">
             <default>0.8</default>
-            <summary>Window size multiplier</summary>
-            <description>Multiplier to apply to window width/height (from 0.5 to 1.0)</description>
+            <summary>Window width multiplier</summary>
+            <description>Multiplier to apply to window width (from 0.5 to 1.0)</description>
+        </key>
+
+        <key name="height-scale-factor" type="d">
+            <default>0.8</default>
+            <summary>Window height multiplier</summary>
+            <description>Multiplier to apply to window height (from 0.5 to 1.0)</description>
+        </key>
+
+        <key name="link-scale-factors" type="b">
+            <default>true</default>
+            <summary>Link width and height scale factors</summary>
+            <description>When enabled, changing the width or height scale factor changes the other one to the same value</description>
         </key>
 
         <key name="resize-and-fit" type="as">

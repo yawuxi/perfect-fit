@@ -41,10 +41,11 @@ export default class PerfectFitExtension extends Extension {
           const monitor = window.get_monitor();
           const monitorGeometry = global.display.get_monitor_geometry(monitor);
 
-          const scaleFactor = this._settings?.get_double('scale-factor') ?? 0.8;
+          const heightScaleFactor = this._settings?.get_double('height-scale-factor') ?? 0.8;
+          const widthScaleFactor = this._settings?.get_double('width-scale-factor') ?? 0.8;
 
-          const newWindowWidth = monitorGeometry.width * scaleFactor;
-          const newWindowHeight = monitorGeometry.height * scaleFactor - Main.panel.height;
+          const newWindowWidth = monitorGeometry.width * widthScaleFactor;
+          const newWindowHeight = monitorGeometry.height * heightScaleFactor - Main.panel.height;
 
           window.set_unmaximize_flags(Meta.MaximizeFlags.BOTH);
           window.unmaximize();
