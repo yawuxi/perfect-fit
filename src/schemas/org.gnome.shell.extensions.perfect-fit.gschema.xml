@@ -13,6 +13,12 @@
             <description>Multiplier to apply to window height (from 0.5 to 1.0)</description>
         </key>
 
+        <key name="link-scale-factors" type="b">
+            <default>true</default>
+            <summary>Link width and height scale factors</summary>
+            <description>When enabled, changing the width or height scale factor changes the other one to the same value</description>
+        </key>
+
         <key name="resize-and-fit" type="as">
             <default><![CDATA[['<Super>F']]]></default>
             <summary>Center and fit</summary>

@@ -108,6 +108,14 @@ export default class PerfectFitPreferences extends ExtensionPreferences {
 
     page.add(group);
 
+    const linkScaleRow = new Adw.SwitchRow({
+        title: _('Link width and height'),
+        subtitle: _('Change width and height scale factors together'),
+        active: settings.get_boolean('link-scale-factors'),
+    });
+
+    group.add(linkScaleRow);
+
     // horiz
     const widthScaleRow = new Adw.ActionRow({
         title: _('Width scale factor'),
@@ -130,14 +138,18 @@ export default class PerfectFitPreferences extends ExtensionPreferences {
     });
 
     widthScaleSlider.connect('value-changed', () => {
-        settings.set_double('width-scale-factor', widthScaleSlider.get_value());
+        const value = widthScaleSlider.get_value();
+        settings.set_double('width-scale-factor', value);
+
+        if (settings.get_boolean('link-scale-factors')) {
+            heightScaleAdjustment.set_value(value);
+        }
     });
 
     widthScaleRow.add_suffix(widthScaleSlider);
     widthScaleRow.activatable_widget = widthScaleSlider;
     group.add(widthScaleRow);
 
-    // vert
     const heightScaleRow = new Adw.ActionRow({
         title: _('Height scale factor'),
         subtitle: _('Resize window height to % of screen'),
@@ -159,12 +171,25 @@ export default class PerfectFitPreferences extends ExtensionPreferences {
     });
 
     heightScaleSlider.connect('value-changed', () => {
-        settings.set_double('height-scale-factor', heightScaleSlider.get_value());
+        const value = heightScaleSlider.get_value();
+        settings.set_double('height-scale-factor', value);
+
+        if (settings.get_boolean('link-scale-factors')) {
+            widthScaleAdjustment.set_value(value);
+        }
     });
 
     heightScaleRow.add_suffix(heightScaleSlider);
     heightScaleRow.activatable_widget = heightScaleSlider;
     group.add(heightScaleRow);
+
+    linkScaleRow.connect('notify::active', () => {
+        settings.set_boolean('link-scale-factors', linkScaleRow.active);
+
+        if (linkScaleRow.active) {
+            heightScaleAdjustment.set_value(widthScaleAdjustment.get_value());
+        }
+    });
 
     const centerAndFitShortCutRow = new Adw.ActionRow({
       title: _('Center and fit'),
